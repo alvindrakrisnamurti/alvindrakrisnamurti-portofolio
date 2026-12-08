@@ -155,7 +155,7 @@
                     </button>
 
                     <!-- CTA Portfolio -->
-                    <a href="https://drive.google.com/file/d/1_w3j8gpQtmOe19CicvdR0iu10gAIPB-P/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all hover:-translate-y-0.5">
+                    <a href="https://drive.google.com/file/d/1P_4IeJVYi6MNtucr-0e9VeowcWAiO0UB/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all hover:-translate-y-0.5">
                         <span>Portofolio</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                     </a>
@@ -177,7 +177,7 @@
             <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800">Layanan Freelance</a>
             <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-slate-800">Kontak & Sosial</a>
             <div class="pt-2">
-                <a href="https://drive.google.com/file/d/1_w3j8gpQtmOe19CicvdR0iu10gAIPB-P/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">
+                <a href="https://drive.google.com/file/d/1P_4IeJVYi6MNtucr-0e9VeowcWAiO0UB/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold">
                     <span>Buka Dokumen Portofolio</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                 </a>
@@ -226,7 +226,7 @@
 
                         <!-- Action Buttons -->
                         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
-                            <a href="https://drive.google.com/file/d/1_w3j8gpQtmOe19CicvdR0iu10gAIPB-P/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-sky-600 hover:from-brand-700 hover:to-sky-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
+                            <a href="https://drive.google.com/file/d/1P_4IeJVYi6MNtucr-0e9VeowcWAiO0UB/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-sky-600 hover:from-brand-700 hover:to-sky-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
                                 <i class="fa-solid fa-folder-open"></i>
                                 <span>Lihat Portofolio</span>
                             </a>
@@ -1213,12 +1213,9 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <button onclick="copyFullSourceCode()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-brand-700 dark:text-sky-300 text-xs font-semibold border border-brand-200/70 dark:border-slate-700 transition-colors">
-                    <i class="fa-solid fa-code"></i>
-                    <span>Salin Kode HTML Website</span>
-                </button>
-                <a href="#home" class="inline-flex items-center justify-center w-9 h-9 rounded-xl glass-card text-slate-700 dark:text-slate-200 hover:text-brand-600 transition-colors" aria-label="Kembali ke atas">
+            <div class="flex items-center justify-center gap-3">
+                <a href="#home" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-sky-400 transition-colors" aria-label="Kembali ke atas">
+                    <span>Kembali ke Atas</span>
                     <i class="fa-solid fa-arrow-up text-xs"></i>
                 </a>
             </div>
@@ -1252,8 +1249,20 @@
             }, 3200);
         }
 
-        // 2. Fallback Clipboard Copy Utility
+        // 2. Clipboard Copy Utility
         function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg);
+                }).catch(() => {
+                    fallbackCopy(text, successMsg);
+                });
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
             tempInput.style.position = 'fixed';
@@ -1271,11 +1280,6 @@
 
         function copyEmail() {
             copyToClipboard('alvindrakrisnamurti@gmail.com', 'Email alvindrakrisnamurti@gmail.com berhasil disalin!');
-        }
-
-        function copyFullSourceCode() {
-            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            copyToClipboard(fullHtml, 'Seluruh kode sumber HTML website berhasil disalin!');
         }
 
         // 3. Theme Switcher (Light Soft Blue Default & Dark Midnight Blue)
